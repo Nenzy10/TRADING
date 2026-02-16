@@ -1,0 +1,61 @@
+# Trading Bot Default Configuration
+
+exchange:
+  name: binance
+  sandbox: true  # Use testnet by default
+  rate_limit: true
+  timeout: 30000
+
+trading:
+  mode: paper  # paper or live
+  base_currency: USDT
+  pairs:
+    - BTC/USDT
+    - ETH/USDT
+  timeframe: 1h
+  max_open_trades: 3
+
+strategy:
+  name: combined  # rsi, macd, moving_average, bollinger, combined
+  params:
+    # RSI
+    rsi_period: 14
+    rsi_overbought: 70
+    rsi_oversold: 30
+    # MACD
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    # Moving Average
+    ma_fast: 10
+    ma_slow: 50
+    # Bollinger Bands
+    bb_period: 20
+    bb_std_dev: 2.0
+
+risk:
+  max_position_size_pct: 5.0  # % of portfolio per trade
+  stop_loss_pct: 2.0
+  take_profit_pct: 4.0
+  max_drawdown_pct: 10.0
+  trailing_stop: false
+  trailing_stop_pct: 1.5
+
+backtesting:
+  initial_balance: 10000.0
+  commission_pct: 0.1
+  slippage_pct: 0.05
+  start_date: "2025-01-01"
+  end_date: "2026-01-01"
+
+logging:
+  level: INFO
+  file: logs/trading_bot.log
+  max_size_mb: 10
+  backup_count: 5
+
+notifications:
+  enabled: false
+  telegram:
+    bot_token: ""
+    chat_id: ""
